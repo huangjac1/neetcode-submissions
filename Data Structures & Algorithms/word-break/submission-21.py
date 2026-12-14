@@ -1,0 +1,20 @@
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        
+        memo = {}
+
+        def dfs(i):
+            if i == len(s):
+                return True
+            if i in memo:
+                return memo[i]
+            memo[i] = False
+            for w in wordDict:
+                if i + len(w) <= len(s) and s[i: i + len(w)] == w:
+                    if dfs(i+len(w)):
+                        memo[i] = dfs(i+len(w))
+            
+            return memo[i]
+        
+        return dfs(0)
+            
